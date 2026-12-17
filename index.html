@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Tentación al Paso — De Tian & Lucas | Food Truck Urbano</title>
+  <meta name="description" content="Food Truck de comida rápida urbana y tradicional chilena en Las Cruces, sector Pencahue, San Vicente. Hamburguesas, Churrascos, Completos, As, Papas y Salchipapas.">
+  <link rel="icon" type="image/png" href="assets/logo_circle.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-orange: #FF7A00;
+      --warm-yellow: #FFB703;
+      --bg-dark: #08080A;
+      --bg-card: #0E0D13;
+      --text-light: #F5F3EF;
+      --text-muted: #CFC8BE;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(8, 8, 10, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 122, 0, 0.28);
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(255, 122, 0, 0.5));
+    }
+
+    .nav-brand-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 1.5px;
+      color: var(--text-light);
+      line-height: 1;
+    }
+
+    .nav-brand-text span {
+      color: var(--warm-yellow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--warm-yellow);
+    }
+
+    .btn-wsp-nav {
+      background: linear-gradient(135deg, var(--neon-orange), var(--warm-yellow));
+      color: var(--bg-dark) !important;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 800 !important;
+      box-shadow: 0 4px 16px rgba(255, 122, 0, 0.4);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 96px 20px 64px;
+      background: radial-gradient(circle at 50% 25%, rgba(255, 122, 0, 0.2) 0%, rgba(8, 8, 10, 0.96) 65%),
+                  url('assets/carro_noche_hero.jpg') center/cover no-repeat;
+      background-blend-mode: overlay;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 8, 10, 0.55) 0%, rgba(8, 8, 10, 0.45) 50%, var(--bg-dark) 100%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 122, 0, 0.16);
+      border: 1px solid var(--neon-orange);
+      color: var(--warm-yellow);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 6vw, 82px);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      color: var(--text-light);
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero-title span {
+      color: var(--warm-yellow);
+    }
+
+    .hero-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--neon-orange);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .hero-desc {
+      color: #E2DDD5;
+      font-size: 16px;
+      margin: 18px 0 24px;
+      max-width: 540px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .meta-chip {
+      background: rgba(14, 13, 19, 0.88);
+      border: 1px solid rgba(255, 183, 3, 0.35);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .meta-chip strong {
+      color: var(--warm-yellow);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--neon-orange), var(--warm-yellow));
+      color: var(--bg-dark);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 1.5px;
+      padding: 12px 30px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 900;
+      box-shadow: 0 10px 28px rgba(255, 122, 0, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(255, 183, 3, 0.55);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(14, 13, 19, 0.85);
+      border: 2px solid var(--neon-orange);
+      color: var(--text-light);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 1.5px;
+      padding: 10px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 122, 0, 0.16);
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hero-logo {
+      width: 240px;
+      height: 240px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 36px rgba(255, 122, 0, 0.65));
+    }
+
+    .hero-truck-card {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 183, 3, 0.5);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 122, 0, 0.2);
+    }
+
+    .hero-truck-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    /* SECTIONS */
+    .section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 72px 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--neon-orange);
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 5vw, 56px);
+      letter-spacing: 2px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    .section-title span {
+      color: var(--warm-yellow);
+    }
+
+    /* FILTER BAR */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(255, 122, 0, 0.35);
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--neon-orange), var(--warm-yellow));
+      color: var(--bg-dark);
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(255, 122, 0, 0.35);
+    }
+
+    /* MENU GRID */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .menu-card {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(255, 122, 0, 0.3);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--warm-yellow);
+    }
+
+    .menu-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      background: #050507;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .menu-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .menu-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: linear-gradient(135deg, var(--warm-yellow), var(--neon-orange));
+      color: var(--bg-dark);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      padding: 2px 14px;
+      border-radius: 10px;
+      font-weight: 900;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .menu-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .menu-cat {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--neon-orange);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .menu-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 1px;
+      color: var(--warm-yellow);
+      line-height: 1.05;
+      margin-top: 2px;
+    }
+
+    .menu-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .menu-order-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(255, 122, 0, 0.14);
+      border: 1px solid rgba(255, 122, 0, 0.5);
+      color: var(--warm-yellow);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .menu-order-btn:hover {
+      background: var(--neon-orange);
+      color: var(--bg-dark);
+    }
+
+    /* DRINKS & COMING SOON */
+    .drinks-strip {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .drink-card {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(255, 183, 3, 0.35);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drink-card h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      color: var(--text-light);
+      letter-spacing: 1px;
+    }
+
+    .drink-card p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .drink-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30px;
+      color: var(--warm-yellow);
+    }
+
+    .more-banner {
+      margin-top: 28px;
+      text-align: center;
+      padding: 18px;
+      border-radius: 16px;
+      border: 2px dashed var(--neon-orange);
+      background: rgba(255, 122, 0, 0.08);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 34px;
+      letter-spacing: 3px;
+      color: var(--warm-yellow);
+    }
+
+    /* INFO & PAYMENT */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(255, 122, 0, 0.4);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.8);
+    }
+
+    .info-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 34px;
+      color: var(--warm-yellow);
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 9px 0;
+      font-size: 14px;
+    }
+
+    .bank-row:last-child {
+      border-bottom: none;
+    }
+
+    .bank-row span {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .bank-row strong {
+      color: var(--text-light);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #050507;
+      border-top: 2px solid rgba(255, 122, 0, 0.35);
+      padding: 46px 20px 32px;
+      text-align: center;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 20px 0 24px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1.5px solid rgba(255, 122, 0, 0.45);
+      color: var(--text-light);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .social-pill:hover {
+      border-color: var(--warm-yellow);
+      color: var(--warm-yellow);
+      transform: translateY(-2px);
+    }
+
+    /* FLOATING WHATSAPP */
+    .wsp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 99;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-meta,
+      .hero-ctas {
+        justify-content: center;
+      }
+      .nav-links a:not(.btn-wsp-nav) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#" class="nav-brand">
+      <img src="assets/logo.png" alt="Logo La Tentación al Paso">
+      <div class="nav-brand-text">LA TENTACIÓN <span>AL PASO</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#carta">La Carta</a>
+      <a href="#pagos">Ubicación & Pagos</a>
+      <a href="https://wa.me/56959482838?text=Hola%20La%20Tentaci%C3%B3n%20al%20Paso%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="btn-wsp-nav">📲 Pedir por WhatsApp</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">🔥 Food Truck Urbano • Comida Chilena al Paso</div>
+        <h1 class="hero-title">LA TENTACIÓN <span>AL PASO</span></h1>
+        <div class="hero-subtitle">De Tian & Lucas</div>
+        <p class="hero-desc">
+          Hamburguesas caseras, churrascos en pan frica, completos, as, papas fritas y salchipapas recién hechos a la plancha para tu tarde o bajón nocturno.
+        </p>
+        <div class="hero-meta">
+          <div class="meta-chip">📍 <strong>Las Cruces</strong> • Sector Pencahue, San Vicente</div>
+          <div class="meta-chip">🕒 <strong>Mar a Dom</strong> • 18:00 a 01:00 hrs</div>
+          <div class="meta-chip">🛵 <strong>Retiro y Delivery</strong> (según sector)</div>
+        </div>
+        <div class="hero-ctas">
+          <a href="https://wa.me/56959482838?text=Hola%20La%20Tentaci%C3%B3n%20al%20Paso%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="btn-primary">📲 Pedir por WhatsApp</a>
+          <a href="#carta" class="btn-secondary">🍔 Ver la Carta</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="assets/logo.png" alt="La Tentación al Paso Logo Oficial" class="hero-logo">
+        <div class="hero-truck-card">
+          <img src="assets/carro_noche_hero.jpg" alt="Carro Food Truck La Tentación al Paso de noche">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU SECTION -->
+  <section id="carta" class="section">
+    <div class="section-header">
+      <div class="section-kicker">Recién hecho a la plancha</div>
+      <h2 class="section-title">NUESTRA <span>CARTA</span></h2>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="hamburguesas">Hamburguesas</button>
+      <button class="filter-btn" data-filter="churrascos">Churrascos</button>
+      <button class="filter-btn" data-filter="completos">Completos & Hot Dogs</button>
+      <button class="filter-btn" data-filter="as">As</button>
+      <button class="filter-btn" data-filter="papas">Papas, Salchipapas & Nuggets</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <!-- HAMBURGUESAS -->
+      <article class="menu-card" data-cat="hamburguesas">
+        <div class="menu-img-wrap">
+          <img src="assets/unified_hamburguesa_italiana.jpg" alt="Hamburguesa Italiana">
+          <div class="menu-badge">$5.500</div>
+        </div>
+        <div class="menu-body">
+          <div>
+            <div class="menu-cat">Hamburguesas</div>
+            <h3 class="menu-name">Hamburguesa Italiana</h3>
+            <p class="menu-desc">Pan frica, hamburguesa casera, tomate fresco y abundante palta.</p>
+          </div>
+          <a class="menu-order-btn" target="_blank" rel="noopener" href="https://wa.me/56959482838?text=Hola%2C%20quiero%20pedir%20Hamburguesa%20Italiana%20(%245.500)">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="menu-card" data-cat="hamburguesas">
+        <div class="menu-img-wrap">
+          <img src="assets/unified_hamburguesa_luco.jpg" alt="Hamburguesa Luco">
+          <div class="menu-badge">$6.000</div>
+        </div>
+        <div class="menu-body">
+          <div>
+            <div class="menu-cat">Hamburguesas</div>
+            <h3 class="menu-name">Hamburguesa Luco</h3>
+            <p class="menu-desc">Pan frica, hamburguesa casera y queso derretido.</p>
+          </div>
+          <a class="menu-order-btn" target="_blank" rel="noopener" href="https://wa.me/56959482838?text=Hola%2C%20quiero%20pedir%20Hamburguesa%20Luco%20(%246.000)">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="menu-card" data-cat="hamburguesas">
+        <div class="menu-img-wrap">
+          <img src="assets/unified_hamburguesa_chacarera.jpg" alt="Hamburguesa Chacarera">
+          <div class="menu-badge">$6.000</div>
+        </div>
+        <div class="menu-body">
+          <div>
+            <div class="menu-cat">Hamburguesas</div>
+            <h3 class="menu-name">Hamburguesa Chacarera</h3>
+            <p class="menu-desc">Pan frica, hamburguesa casera, tomate, porotos verdes y ají verde.</p>
+          </div>
+          <a class="menu-order-btn" target="_blank" rel="noopener" href="https://wa.me/56959482838?text=Hola%2C%20quiero%20pedir%20Hamburguesa%20Chacarera%20(%246.000)">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- CHURRASCOS -->
+      <article class="menu-card" data-cat="churrascos">
+        <div class="menu-img-wrap">
+          <img src="assets/unified_churrasco_italiano.jpg" alt="Churrasco Italiano">
+          <div class="menu-badge">$5.500</div>
+        </div>
+        <div class="menu-body">
+          <div>
+            <div class="menu-cat">Churrascos</div>
+            <h3 class="menu-name">Churrasco Italiano</h3>
+            <p class="menu-desc">Pan frica redondo, láminas de carne a la plancha, tomate y palta.</p>
+          </div>
+          <a class="menu-order-btn" target="_blank" rel="noopener" href="https://wa.me/56959482838?text=Hola%2C%20quiero%20pedir%20Churrasco%20Italiano%20(%245.500)">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="menu-card" data-cat="churrascos">
+        <div class="menu-img-wrap">
+          <img src="assets/unified_churrasco_luco.jpg" alt="Churrasco Luco">
+          <div class="menu-badge">$6.000</div>
+        </div>
+        <div class="menu-body">
+          <div>
+            <div class="menu-cat">Churrascos</div>
+            <h3 class="menu-name">Churrasco Luco</h3>
+            <p class="menu-desc">Pan frica redondo, láminas de carne a la plancha y queso derretido.</p>
+          </div>
+          <a class="menu-order-btn" target="_blank" rel="noopener" href="https://wa.me/56959482838?text=Hola%2C%20quiero%20pedir%20Churrasco%20Luco%20(%246.000)">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="menu-card" data-cat="churrascos">
+        <div class="menu-img-wrap">
+          <img src="assets/unified_churrasco_chacarero.jpg" alt="Churrasco Chacarero">
+          <div class="menu-badge">$6.000</div>
+        </div>
+        <div class="menu-body">
+          <div>
+            <div class="menu-cat">Churrascos</div>
+            <h3 class="menu-name">Churrasco Chacarero</h3>
+            <p class="menu-desc">Pan frica redondo, láminas de carne, tomate, porotos verdes y ají verde.</p>
+          </div>
+          <a class="menu-order-btn" target="_blank" rel="noopener" href="https://wa.me/56959482838?text=Hola%2C%20quiero%20pedir%20Churrasco%20Chacarero%20(%246.000)">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- COMPLETOS & HOT DOGS -->
+      <article class="menu-card" data-cat="completos">
+        <div class="menu-img-wrap">
+          <img src="assets/unified_completo_italiano.jpg" alt="Completo Italiano">
+          <div class="menu-badge">$2.500</div>
+        </div>
+        <div class="menu-body">
+          <div>
+            <div class="menu-cat">Completos & Hot Dogs</div>
+            <h3 class="menu-name">Completo Italiano</h3>
+            <p class="menu-desc">Pan de completo tostado, vienesa tradicional, tomate y palta. (Hot Dog Simple: $2.000).</p>
+          </div>
+          <a class="menu-order-btn" target="_blank" rel="noopener" href="https://wa.me/56959482838?text=Hola%2C%20quiero%20pedir%20Completo%20Italiano%20(%242.500)">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="menu-card" data-cat="completos">
+        <div class="menu-img-wrap">
+          <img src="assets/unified_completo_tradicional.jpg" alt="Completo Tradicional">
+          <div class="menu-badge">$2.700</div>
+        </div>
+        <div class="menu-body">
+          <div>
+            <div class="menu-cat">Completos & Hot Dogs</div>
+            <h3 class="menu-name">Completo Tradicional</h3>
+            <p class="menu-desc">Pan de completo, vienesa tradicional, chucrut, tomate y palta.</p>
+          </div>
+          <a class="menu-order-btn" target="_blank" rel="noopener" href="https://wa.me/56959482838?text=Hola%2C%20quiero%20pedir%20Completo%20Tradicional%20(%242.700)">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- AS -->
+      <article class="menu-card" data-cat="as">
+        <div class="menu-img-wrap">
+          <img src="assets/unified_as_italiano.jpg" alt="As Italiano">
+          <div class="menu-badge">$3.500</div>
+        </div>
+        <div class="menu-body">
+          <div>
+            <div class="menu-cat">As Tradicional</div>
+            <h3 class="menu-name">As Italiano</h3>
+            <p class="menu-desc">Pan de completo, carne picada a la plancha, tomate y palta. (As Luco: $4.000).</p>
+          </div>
+          <a class="menu-order-btn" target="_blank" rel="noopener" href="https://wa.me/56959482838?text=Hola%2C%20quiero%20pedir%20As%20Italiano%20(%243.500)">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="menu-card" data-cat="as">
+        <div class="menu-img-wrap">
+          <img src="assets/unified_as_brasileno.jpg" alt="As Brasileño">
+          <div class="menu-badge">$4.500</div>
+        </div>
+        <div class="menu-body">
+          <div>
+            <div class="menu-cat">As Tradicional</div>
+            <h3 class="menu-name">As Brasileño</h3>
+            <p class="menu-desc">Pan de completo, carne a la plancha, queso derretido y palta hass.</p>
+          </div>
+          <a class="menu-order-btn" target="_blank" rel="noopener" href="https://wa.me/56959482838?text=Hola%2C%20quiero%20pedir%20As%20Brasile%C3%B1o%20(%244.500)">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- PAPAS, SALCHIPAPAS & NUGGETS -->
+      <article class="menu-card" data-cat="papas">
+        <div class="menu-img-wrap">
+          <img src="assets/unified_salchipapas.jpg" alt="Salchipapas">
+          <div class="menu-badge">$3.000 - $7.000</div>
+        </div>
+        <div class="menu-body">
+          <div>
+            <div class="menu-cat">Acompañamientos</div>
+            <h3 class="menu-name">Salchipapas</h3>
+            <p class="menu-desc">Papas fritas crujientes con vienesas. Chica $3.000 • Normal $5.000 • Grande $7.000.</p>
+          </div>
+          <a class="menu-order-btn" target="_blank" rel="noopener" href="https://wa.me/56959482838?text=Hola%2C%20quiero%20pedir%20Salchipapas">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="menu-card" data-cat="papas">
+        <div class="menu-img-wrap">
+          <img src="assets/unified_papas_fritas.jpg" alt="Papas Fritas">
+          <div class="menu-badge">$2.500 - $6.500</div>
+        </div>
+        <div class="menu-body">
+          <div>
+            <div class="menu-cat">Acompañamientos</div>
+            <h3 class="menu-name">Papas Fritas</h3>
+            <p class="menu-desc">Doradas y crujientes. Chica $2.500 • Mediana $4.500 • Grande $6.500.</p>
+          </div>
+          <a class="menu-order-btn" target="_blank" rel="noopener" href="https://wa.me/56959482838?text=Hola%2C%20quiero%20pedir%20Papas%20Fritas">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="menu-card" data-cat="papas">
+        <div class="menu-img-wrap">
+          <img src="assets/unified_nuggets.jpg" alt="Nuggets de Pollo">
+          <div class="menu-badge">$2.600 / $5.000</div>
+        </div>
+        <div class="menu-body">
+          <div>
+            <div class="menu-cat">Acompañamientos</div>
+            <h3 class="menu-name">Nuggets de Pollo</h3>
+            <p class="menu-desc">Crujientes nuggets de pollo. 6 unidades ($2.600) • 12 unidades ($5.000).</p>
+          </div>
+          <a class="menu-order-btn" target="_blank" rel="noopener" href="https://wa.me/56959482838?text=Hola%2C%20quiero%20pedir%20Nuggets%20de%20Pollo">Pedir por WhatsApp</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- BEBIDAS & CAFETERIA -->
+    <div class="drinks-strip">
+      <div class="drink-card">
+        <div>
+          <h4>🥤 Bebida Lata CCU</h4>
+          <p>350 cc bien helada</p>
+        </div>
+        <div class="drink-price">$1.500</div>
+      </div>
+      <div class="drink-card">
+        <div>
+          <h4>🍾 Bebida 1 ¼ Litro</h4>
+          <p>Formato familiar</p>
+        </div>
+        <div class="drink-price">$2.000</div>
+      </div>
+      <div class="drink-card">
+        <div>
+          <h4>☕ Té o Café</h4>
+          <p>Vaso caliente al paso</p>
+        </div>
+        <div class="drink-price">$1.000</div>
+      </div>
+    </div>
+
+    <div class="more-banner">... ¡Y MÁS PRÓXIMAMENTE!</div>
+  </section>
+
+  <!-- UBICACION & PAGOS -->
+  <section id="pagos" class="section" style="padding-top: 20px;">
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>📍 Ubicación & Horario</h3>
+        <div class="bank-row"><span>Sector</span><strong>Las Cruces, Pencahue • San Vicente</strong></div>
+        <div class="bank-row"><span>Días</span><strong>Martes a Domingo (Lunes cerrado)</strong></div>
+        <div class="bank-row"><span>Horario</span><strong>18:00 a 01:00 hrs</strong></div>
+        <div class="bank-row"><span>Entrega</span><strong>Retiro en carro & Delivery (según sector)</strong></div>
+        <div class="bank-row"><span>Medios de Pago</span><strong>Efectivo y Transferencia</strong></div>
+      </div>
+
+      <div class="info-card">
+        <h3>💳 Datos de Transferencia</h3>
+        <div class="bank-row"><span>Nombre</span><strong>Lucas Veas Quinteros</strong></div>
+        <div class="bank-row"><span>RUT</span><strong>15.110.234-4</strong></div>
+        <div class="bank-row"><span>Banco</span><strong>Banco Estado</strong></div>
+        <div class="bank-row"><span>Tipo / N° Cuenta</span><strong>Cuenta RUT / Vista • 15110234</strong></div>
+        <div class="bank-row"><span>Correo</span><strong>veaslucas33@gmail.com</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <img src="assets/logo.png" alt="Logo La Tentación al Paso" style="width:90px;height:90px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(255,122,0,0.6));">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;color:#FFB703;margin-top:8px;">
+      LA TENTACIÓN AL PASO — DE TIAN & LUCAS
+    </div>
+    <div class="social-links">
+      <a class="social-pill" href="https://wa.me/56959482838" target="_blank" rel="noopener">📲 WhatsApp: +56 9 5948 2838</a>
+      <a class="social-pill" href="https://www.instagram.com/latentacionalpaso/" target="_blank" rel="noopener">📸 Instagram: @latentacionalpaso</a>
+      <a class="social-pill" href="https://www.facebook.com/search/top?q=La%20Tentaci%C3%B3n%20al%20Paso" target="_blank" rel="noopener">📘 Facebook: La Tentación al Paso / Tian Lucas</a>
+    </div>
+    <p style="font-size:13px;color:#8E8880;">© 2026 La Tentación al Paso • Las Cruces, Pencahue, San Vicente</p>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a class="wsp-float" href="https://wa.me/56959482838?text=Hola%20La%20Tentaci%C3%B3n%20al%20Paso%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">
+    💬 Pedir ahora
+  </a>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.menu-card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.cat === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

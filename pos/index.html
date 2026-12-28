@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Tentación al Paso — POS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080A;
+  --card:#0E0D13;
+  --card2:#15141C;
+  --accent:#FF7A00;
+  --accent2:#FFB703;
+  --text:#F5F3EF;
+  --muted:#9b978f;
+  --danger:#ff4d4d;
+  --ok:#3ddc84;
+  --radius:14px;
+  --border:rgba(255,255,255,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Montserrat',sans-serif;
+  min-height:100vh;
+}
+h1,h2,h3,.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+button{font-family:'Montserrat',sans-serif;cursor:pointer;border:none}
+input,select{font-family:'Poppins',sans-serif}
+
+/* ---------- HEADER ---------- */
+header{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 18px;
+  background:linear-gradient(180deg,#12111a,#0b0a10);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:50;
+}
+header img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.header-title{line-height:1.05}
+.header-title h1{font-size:1.5rem;color:var(--accent2)}
+.header-title span{font-size:.7rem;color:var(--muted);letter-spacing:2px;font-family:'Poppins'}
+#clock{margin-left:auto;font-family:'Bebas Neue';font-size:1.2rem;color:var(--accent)}
+
+/* ---------- TABS ---------- */
+nav.tabs{
+  display:flex;gap:8px;padding:10px 14px;background:var(--card);
+  border-bottom:1px solid var(--border);position:sticky;top:77px;z-index:40;
+}
+nav.tabs button{
+  flex:1;padding:11px 6px;border-radius:10px;background:var(--card2);
+  color:var(--muted);font-weight:600;font-size:.82rem;transition:.2s;
+  border:1px solid transparent;
+}
+nav.tabs button.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#111;border-color:var(--accent2);
+}
+.tab-page{display:none;padding:16px;max-width:1200px;margin:0 auto}
+.tab-page.active{display:block}
+
+/* ---------- CAJA ---------- */
+.caja-grid{display:grid;grid-template-columns:1fr 380px;gap:16px}
+@media(max-width:900px){.caja-grid{grid-template-columns:1fr}}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filters input[type=text]{
+  flex:1;min-width:180px;padding:11px 14px;border-radius:10px;
+  background:var(--card);border:1px solid var(--border);color:var(--text);font-size:.9rem;
+}
+.filters input[type=text]:focus{outline:none;border-color:var(--accent)}
+.cat-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cat-chips button{
+  padding:8px 14px;border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:.78rem;font-weight:600;border:1px solid var(--border);transition:.15s;
+}
+.cat-chips button.active{background:var(--accent);color:#111;border-color:var(--accent)}
+
+.catalog{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;
+}
+.prod{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.15s;cursor:pointer;
+}
+.prod:hover{border-color:var(--accent);transform:translateY(-2px)}
+.prod img{width:100%;height:100px;object-fit:cover;background:#000}
+.prod .pinfo{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.prod .pname{font-size:.82rem;font-weight:600;line-height:1.2}
+.prod .price{margin-top:auto;font-family:'Bebas Neue';font-size:1.15rem;color:var(--accent2)}
+.prod .noimg{
+  height:100px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#1a1622,#12101a);font-size:2rem;
+}
+
+/* cart */
+.cart{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;display:flex;flex-direction:column;gap:12px;
+  position:sticky;top:150px;align-self:start;max-height:calc(100vh - 170px);overflow-y:auto;
+}
+@media(max-width:900px){.cart{position:static;max-height:none}}
+.cart h2{font-size:1.4rem;color:var(--accent2)}
+.cart-items{display:flex;flex-direction:column;gap:8px}
+.cart-item{
+  display:flex;align-items:center;gap:8px;background:var(--card2);
+  border-radius:10px;padding:8px 10px;
+}
+.cart-item .ci-info{flex:1;min-width:0}
+.cart-item .ci-name{font-size:.78rem;font-weight:600;line-height:1.2}
+.cart-item .ci-sub{font-size:.72rem;color:var(--muted)}
+.qty-ctl{display:flex;align-items:center;gap:6px}
+.qty-ctl button{
+  width:26px;height:26px;border-radius:8px;background:var(--card);color:var(--text);
+  border:1px solid var(--border);font-weight:700;font-size:.9rem;
+}
+.qty-ctl button:hover{border-color:var(--accent)}
+.qty-ctl span{min-width:20px;text-align:center;font-weight:600;font-size:.85rem}
+.ci-del{background:none;color:var(--danger);font-size:1rem;padding:4px}
+.cart-empty{color:var(--muted);font-size:.8rem;text-align:center;padding:14px 0}
+
+.field-group{display:flex;flex-direction:column;gap:6px}
+.field-group label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{
+  flex:1;min-width:80px;padding:9px 6px;border-radius:9px;background:var(--card2);
+  color:var(--muted);font-size:.76rem;font-weight:600;border:1px solid var(--border);
+}
+.seg button.active{background:var(--accent);color:#111;border-color:var(--accent)}
+select,input[type=number],input[type=text].inp,input[type=date].inp{
+  width:100%;padding:10px 12px;border-radius:9px;background:var(--card2);
+  border:1px solid var(--border);color:var(--text);font-size:.85rem;
+}
+select:focus,input:focus{outline:none;border-color:var(--accent)}
+#deliveryZone{display:none}
+#deliveryZone.show{display:flex;flex-direction:column;gap:6px}
+
+.cart-total{
+  display:flex;justify-content:space-between;align-items:baseline;
+  border-top:1px dashed var(--border);padding-top:12px;
+}
+.cart-total .t-label{font-size:.8rem;color:var(--muted)}
+.cart-total .t-val{font-family:'Bebas Neue';font-size:2rem;color:var(--accent2)}
+.btn-main{
+  width:100%;padding:14px;border-radius:12px;font-weight:700;font-size:.95rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#111;
+  transition:.2s;text-transform:uppercase;letter-spacing:1px;
+}
+.btn-main:hover{filter:brightness(1.1)}
+.btn-main:disabled{opacity:.4;cursor:not-allowed}
+
+/* ---------- COMPRAS ---------- */
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;margin-bottom:16px;
+}
+.card h2{font-size:1.5rem;color:var(--accent2);margin-bottom:12px}
+.form-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.form-grid{grid-template-columns:2fr 1fr 1fr auto;align-items:end}}
+.btn-add{
+  padding:11px 20px;border-radius:10px;background:var(--accent);color:#111;
+  font-weight:700;font-size:.85rem;white-space:nowrap;height:41px;
+}
+.exp-list{display:flex;flex-direction:column;gap:8px}
+.exp-row{
+  display:flex;align-items:center;gap:10px;background:var(--card2);
+  border-radius:10px;padding:10px 12px;
+}
+.exp-row .ex-info{flex:1;min-width:0}
+.exp-row .ex-desc{font-size:.85rem;font-weight:600}
+.exp-row .ex-meta{font-size:.7rem;color:var(--muted)}
+.exp-row .ex-cat{
+  font-size:.65rem;padding:3px 8px;border-radius:999px;background:rgba(255,122,0,.15);
+  color:var(--accent);font-weight:600;white-space:nowrap;
+}
+.exp-row .ex-val{font-family:'Bebas Neue';font-size:1.2rem;color:var(--danger);white-space:nowrap}
+.btn-x{background:none;color:var(--danger);font-size:1.05rem;padding:4px 8px}
+
+/* ---------- CIERRE ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px;display:flex;flex-direction:column;gap:4px;
+}
+.kpi .k-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.kpi .k-val{font-family:'Bebas Neue';font-size:1.6rem;color:var(--text)}
+.kpi.hl{border-color:var(--accent2)}
+.kpi.hl .k-val{color:var(--accent2)}
+.kpi.neg .k-val{color:var(--danger)}
+.kpi.pos .k-val{color:var(--ok)}
+
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;background:var(--card);min-width:480px}
+th{
+  text-align:left;padding:10px 12px;font-size:.7rem;text-transform:uppercase;
+  letter-spacing:1px;color:var(--muted);background:var(--card2);
+}
+td{padding:10px 12px;font-size:.82rem;border-top:1px solid var(--border)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}}
+
+.date-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.date-bar input{width:auto;min-width:170px}
+.btn-sec{
+  padding:10px 16px;border-radius:10px;background:var(--card2);color:var(--accent2);
+  border:1px solid var(--accent);font-weight:600;font-size:.8rem;transition:.15s;
+}
+.btn-sec:hover{background:rgba(255,122,0,.15)}
+
+/* ---------- TOAST ---------- */
+#toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#111;
+  padding:12px 22px;border-radius:999px;font-weight:700;font-size:.85rem;
+  opacity:0;transition:.3s;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.5);
+  pointer-events:none;white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:600px){
+  header{padding:10px 12px}
+  header img{width:42px;height:42px}
+  .header-title h1{font-size:1.15rem}
+  nav.tabs{top:63px}
+  nav.tabs button{font-size:.72rem;padding:9px 4px}
+  .tab-page{padding:12px}
+  .catalog{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="../assets/logo.png" alt="Logo La Tentación al Paso" onerror="this.style.display='none'">
+  <div class="header-title">
+    <h1>LA TENTACIÓN AL PASO — POS</h1>
+    <span>PUNTO DE VENTA</span>
+  </div>
+  <div id="clock"></div>
+</header>
+
+<nav class="tabs">
+  <button class="active" data-tab="caja">🛒 Caja / Ventas</button>
+  <button data-tab="compras">🧾 Compras / Gastos</button>
+  <button data-tab="cierre">📊 Inventario & Cierre</button>
+</nav>
+
+<!-- ================= TAB 1: CAJA ================= -->
+<section id="tab-caja" class="tab-page active">
+  <div class="filters">
+    <input type="text" id="searchBox" placeholder="🔍 Buscar producto...">
+  </div>
+  <div class="cat-chips" id="catChips"></div>
+
+  <div class="caja-grid">
+    <div class="catalog" id="catalog"></div>
+
+    <aside class="cart">
+      <h2>Carrito</h2>
+      <div class="cart-items" id="cartItems">
+        <div class="cart-empty">El carrito está vacío.<br>Toca un producto para agregarlo.</div>
+      </div>
+
+      <div class="field-group">
+        <label>Modalidad</label>
+        <div class="seg" id="modalitySeg">
+          <button class="active" data-mod="Retiro">Retiro</button>
+          <button data-mod="Consumo al Paso">Consumo al Paso</button>
+          <button data-mod="Delivery">Delivery</button>
+        </div>
+      </div>
+
+      <div class="field-group" id="deliveryZone">
+        <label>Sector de delivery</label>
+        <select id="sectorSelect">
+          <option value="" data-fee="0">— Selecciona sector —</option>
+          <option value="Las Cruces" data-fee="1000">Las Cruces ($1.000)</option>
+          <option value="Pencahue Abajo" data-fee="2000">Pencahue Abajo ($2.000)</option>
+          <option value="Calle Mena" data-fee="2000">Calle Mena ($2.000)</option>
+          <option value="Calle Mena" data-fee="3000">Calle Mena ($3.000)</option>
+          <option value="El Niche" data-fee="3000">El Niche ($3.000)</option>
+          <option value="San Vicente" data-fee="5000">San Vicente ($5.000)</option>
+          <option value="__otro__" data-fee="-1">Otro sector (manual)</option>
+        </select>
+        <input type="number" id="otroSectorInput" placeholder="Nombre del sector" style="display:none">
+        <input type="number" id="otroFeeInput" placeholder="Costo envío en CLP (ej: 2500)" min="0" step="100" style="display:none">
+      </div>
+
+      <div class="field-group">
+        <label>Medio de pago</label>
+        <div class="seg" id="paySeg">
+          <button class="active" data-pay="Efectivo">💵 Efectivo</button>
+          <button data-pay="Transferencia">📲 Transferencia</button>
+        </div>
+      </div>
+
+      <div class="cart-total">
+        <span class="t-label">TOTAL <span id="deliveryFeeLabel" style="font-size:.7rem"></span></span>
+        <span class="t-val" id="cartTotal">$0</span>
+      </div>
+      <button class="btn-main" id="btnSale" disabled>Registrar Venta</button>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= TAB 2: COMPRAS ================= -->
+<section id="tab-compras" class="tab-page">
+  <div class="card">
+    <h2>Registrar Compra / Gasto</h2>
+    <div class="form-grid">
+      <div class="field-group">
+        <label>Descripción</label>
+        <input type="text" class="inp" id="expDesc" placeholder="Ej: Compra de carnes 10kg">
+      </div>
+      <div class="field-group">
+        <label>Categoría</label>
+        <select id="expCat">
+          <option>Insumos</option>
+          <option>Bebidas</option>
+          <option>Gas/Operación</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Monto CLP</label>
+        <input type="number" class="inp" id="expAmount" placeholder="Ej: 15000" min="0" step="100">
+      </div>
+      <button class="btn-add" id="btnAddExp">+ Agregar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Compras de Hoy</h2>
+    <div class="exp-list" id="expListToday"></div>
+  </div>
+</section>
+
+<!-- ================= TAB 3: CIERRE ================= -->
+<section id="tab-cierre" class="tab-page">
+  <div class="date-bar">
+    <label style="font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:1px">Fecha:</label>
+    <input type="date" class="inp" id="closeDate">
+    <button class="btn-sec" id="btnToday">Hoy</button>
+    <button class="btn-sec" id="btnExport">⬇ Exportar Cierre CSV (Excel)</button>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="two-col">
+    <div class="card">
+      <h2>Unidades Vendidas por Producto</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Producto</th><th class="num">Unidades</th><th class="num">Subtotal</th></tr></thead>
+          <tbody id="prodTable"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Historial de Ventas del Día</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Hora</th><th>Ítems</th><th class="num">Total</th><th></th></tr></thead>
+          <tbody id="salesTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Compras del Día</h2>
+    <div class="exp-list" id="expListDay"></div>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<script>
+/* ================== CATÁLOGO ================== */
+const CLP = n => '$' + Math.round(n).toLocaleString('es-CL');
+
+const CATALOG = [
+  // Hamburguesas
+  {id:'ham-italiana', name:'Hamburguesa Italiana', price:5500, cat:'Hamburguesas', img:'../assets/unified_hamburguesa_italiana.jpg'},
+  {id:'ham-luco', name:'Hamburguesa Luco', price:6000, cat:'Hamburguesas', img:'../assets/unified_hamburguesa_luco.jpg'},
+  {id:'ham-chacarera', name:'Hamburguesa Chacarera', price:6000, cat:'Hamburguesas', img:'../assets/unified_hamburguesa_chacarera.jpg'},
+  // Churrascos
+  {id:'chur-italiano', name:'Churrasco Italiano', price:5500, cat:'Churrascos', img:'../assets/unified_churrasco_italiano.jpg'},
+  {id:'chur-luco', name:'Churrasco Luco', price:6000, cat:'Churrascos', img:'../assets/unified_churrasco_luco.jpg'},
+  {id:'chur-chacarero', name:'Churrasco Chacarero', price:6000, cat:'Churrascos', img:'../assets/unified_churrasco_chacarero.jpg'},
+  // Completos & Hot Dogs
+  {id:'hotdog-simple', name:'Hot Dog Simple', price:2000, cat:'Completos & Hot Dogs', img:'../assets/unified_completo_italiano.jpg'},
+  {id:'comp-italiano', name:'Completo Italiano', price:2500, cat:'Completos & Hot Dogs', img:'../assets/unified_completo_italiano.jpg'},
+  {id:'comp-tradicional', name:'Completo Tradicional', price:2700, cat:'Completos & Hot Dogs', img:'../assets/unified_completo_tradicional.jpg'},
+  // Ases
+  {id:'as-italiano', name:'As Italiano', price:3500, cat:'As', img:'../assets/unified_as_italiano.jpg'},
+  {id:'as-luco', name:'As Luco', price:4000, cat:'As', img:'../assets/unified_as_italiano.jpg'},
+  {id:'as-brasileno', name:'As Brasileño', price:4500, cat:'As', img:'../assets/unified_as_brasileno.jpg'},
+  // Papas, Salchipapas & Nuggets
+  {id:'papas-chica', name:'Papas Fritas Chica', price:2500, cat:'Papas & Salchi', img:'../assets/unified_papas_fritas.jpg'},
+  {id:'papas-mediana', name:'Papas Fritas Mediana', price:4500, cat:'Papas & Salchi', img:'../assets/unified_papas_fritas.jpg'},
+  {id:'papas-grande', name:'Papas Fritas Grande', price:6500, cat:'Papas & Salchi', img:'../assets/unified_papas_fritas.jpg'},
+  {id:'salchi-chica', name:'Salchipapas Chica', price:3000, cat:'Papas & Salchi', img:'../assets/unified_salchipapas.jpg'},
+  {id:'salchi-normal', name:'Salchipapas Normal', price:5000, cat:'Papas & Salchi', img:'../assets/unified_salchipapas.jpg'},
+  {id:'salchi-grande', name:'Salchipapas Grande', price:7000, cat:'Papas & Salchi', img:'../assets/unified_salchipapas.jpg'},
+  {id:'nuggets-6', name:'Nuggets 6u', price:2600, cat:'Papas & Salchi', img:'../assets/unified_nuggets.jpg'},
+  {id:'nuggets-12', name:'Nuggets 12u', price:5000, cat:'Papas & Salchi', img:'../assets/unified_nuggets.jpg'},
+  // Bebidas & Cafetería
+  {id:'beb-lata', name:'Bebida Lata CCU', price:1500, cat:'Bebidas & Café', img:null},
+  {id:'beb-125', name:'Bebida 1¼ Litro', price:2000, cat:'Bebidas & Café', img:null},
+  {id:'cafe-te', name:'Té o Café', price:1000, cat:'Bebidas & Café', img:null},
+];
+
+const CATS = ['Todos','Hamburguesas','Churrascos','Completos & Hot Dogs','As','Papas & Salchi','Bebidas & Café'];
+const EMOJI_BY_CAT = {
+  'Bebidas & Café':'🥤'
+};
+
+/* ================== STORAGE ================== */
+const LS_SALES = 'pos_sales';
+const LS_EXPS  = 'pos_expenses';
+const load = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch(e){ return []; } };
+const save = (k,v) => localStorage.setItem(k, JSON.stringify(v));
+
+let sales = load(LS_SALES);
+let expenses = load(LS_EXPS);
+
+/* ================== HELPERS ================== */
+const todayStr = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+};
+const nowTime = () => {
+  const d = new Date();
+  return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+};
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+/* reloj */
+setInterval(()=>{
+  document.getElementById('clock').textContent = nowTime();
+}, 1000);
+document.getElementById('clock').textContent = nowTime();
+
+/* ================== TABS ================== */
+document.querySelectorAll('nav.tabs button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-page').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab==='cierre') renderCierre();
+    if(btn.dataset.tab==='compras') renderExpToday();
+  });
+});
+
+/* ================== CAJA: CATÁLOGO ================== */
+let activeCat = 'Todos';
+let searchTerm = '';
+
+const chipsEl = document.getElementById('catChips');
+CATS.forEach(c=>{
+  const b = document.createElement('button');
+  b.textContent = c;
+  if(c==='Todos') b.classList.add('active');
+  b.addEventListener('click', ()=>{
+    activeCat = c;
+    chipsEl.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderCatalog();
+  });
+  chipsEl.appendChild(b);
+});
+
+document.getElementById('searchBox').addEventListener('input', e=>{
+  searchTerm = e.target.value.toLowerCase().trim();
+  renderCatalog();
+});
+
+function renderCatalog(){
+  const cat = document.getElementById('catalog');
+  cat.innerHTML = '';
+  CATALOG.filter(p=>{
+    const okCat = activeCat==='Todos' || p.cat===activeCat;
+    const okSearch = !searchTerm || p.name.toLowerCase().includes(searchTerm);
+    return okCat && okSearch;
+  }).forEach(p=>{
+    const el = document.createElement('div');
+    el.className = 'prod';
+    el.innerHTML =
+      (p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.outerHTML='<div class=\\'noimg\\'>🍔</div>'">`
+             : `<div class="noimg">${EMOJI_BY_CAT[p.cat]||'🍽️'}</div>`) +
+      `<div class="pinfo"><div class="pname">${p.name}</div><div class="price">${CLP(p.price)}</div></div>`;
+    el.addEventListener('click', ()=>addToCart(p.id));
+    cat.appendChild(el);
+  });
+}
+renderCatalog();
+
+/* ================== CAJA: CARRITO ================== */
+let cart = [];           // {id, name, price, qty}
+let modality = 'Retiro';
+let payMethod = 'Efectivo';
+let deliveryFee = 0;
+let deliverySector = '';
+
+const cartItemsEl = document.getElementById('cartItems');
+const cartTotalEl = document.getElementById('cartTotal');
+const feeLabelEl  = document.getElementById('deliveryFeeLabel');
+const btnSale = document.getElementById('btnSale');
+
+function addToCart(id){
+  const p = CATALOG.find(x=>x.id===id);
+  const line = cart.find(x=>x.id===id);
+  if(line) line.qty++;
+  else cart.push({id:p.id, name:p.name, price:p.price, qty:1});
+  renderCart();
+}
+
+function changeQty(id, delta){
+  const line = cart.find(x=>x.id===id);
+  if(!line) return;
+  line.qty += delta;
+  if(line.qty<=0) cart = cart.filter(x=>x.id!==id);
+  renderCart();
+}
+
+function removeLine(id){
+  cart = cart.filter(x=>x.id!==id);
+  renderCart();
+}
+
+function cartSubtotal(){ return cart.reduce((s,l)=>s+l.price*l.qty,0); }
+
+function renderCart(){
+  cartItemsEl.innerHTML = '';
+  if(!cart.length){
+    cartItemsEl.innerHTML = '<div class="cart-empty">El carrito está vacío.<br>Toca un producto para agregarlo.</div>';
+  } else {
+    cart.forEach(l=>{
+      const row = document.createElement('div');
+      row.className = 'cart-item';
+      row.innerHTML = `
+        <div class="ci-info">
+          <div class="ci-name">${l.name}</div>
+          <div class="ci-sub">${CLP(l.price)} c/u · ${CLP(l.price*l.qty)}</div>
+        </div>
+        <div class="qty-ctl">
+          <button data-a="minus">−</button><span>${l.qty}</span><button data-a="plus">+</button>
+        </div>
+        <button class="ci-del" title="Eliminar">🗑</button>`;
+      row.querySelector('[data-a=minus]').addEventListener('click', ()=>changeQty(l.id,-1));
+      row.querySelector('[data-a=plus]').addEventListener('click', ()=>changeQty(l.id,1));
+      row.querySelector('.ci-del').addEventListener('click', ()=>removeLine(l.id));
+      cartItemsEl.appendChild(row);
+    });
+  }
+  const total = cartSubtotal() + deliveryFee;
+  cartTotalEl.textContent = CLP(total);
+  feeLabelEl.textContent = deliveryFee>0 ? `(incluye envío ${CLP(deliveryFee)})` : '';
+  btnSale.disabled = !cart.length;
+}
+
+/* modalidad */
+document.querySelectorAll('#modalitySeg button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('#modalitySeg button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    modality = b.dataset.mod;
+    const zone = document.getElementById('deliveryZone');
+    if(modality==='Delivery'){ zone.classList.add('show'); }
+    else { zone.classList.remove('show'); deliveryFee=0; deliverySector=''; }
+    renderCart();
+  });
+});
+
+/* delivery sector */
+const sectorSelect = document.getElementById('sectorSelect');
+const otroSectorInput = document.getElementById('otroSectorInput');
+const otroFeeInput = document.getElementById('otroFeeInput');
+sectorSelect.addEventListener('change', ()=>{
+  const opt = sectorSelect.selectedOptions[0];
+  const fee = parseInt(opt.dataset.fee||'0',10);
+  const isOtro = sectorSelect.value==='__otro__';
+  otroSectorInput.style.display = isOtro ? 'block' : 'none';
+  otroFeeInput.style.display = isOtro ? 'block' : 'none';
+  if(!sectorSelect.value){ deliveryFee=0; deliverySector=''; }
+  else if(isOtro){ deliveryFee = parseInt(otroFeeInput.value,10)||0; deliverySector=''; }
+  else { deliveryFee = fee; deliverySector = sectorSelect.value; }
+  renderCart();
+});
+otroFeeInput.addEventListener('input', ()=>{
+  deliveryFee = parseInt(otroFeeInput.value,10)||0;
+  deliverySector = 'Otro sector';
+  renderCart();
+});
+otroSectorInput.addEventListener('input', ()=>{
+  if(otroSectorInput.value.trim()) deliverySector = 'Otro: '+otroSectorInput.value.trim();
+  renderCart();
+});
+
+/* pago */
+document.querySelectorAll('#paySeg button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('#paySeg button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    payMethod = b.dataset.pay;
+  });
+});
+
+/* registrar venta */
+btnSale.addEventListener('click', ()=>{
+  if(!cart.length) return;
+  if(modality==='Delivery' && !deliverySector){
+    toast('⚠ Selecciona el sector de delivery');
+    return;
+  }
+  const sale = {
+    id: Date.now(),
+    date: todayStr(),
+    time: nowTime(),
+    items: cart.map(l=>({id:l.id, name:l.name, price:l.price, qty:l.qty})),
+    modality,
+    delivery: modality==='Delivery' ? {sector:deliverySector, fee:deliveryFee} : null,
+    payment: payMethod,
+    subtotal: cartSubtotal(),
+    deliveryFee: modality==='Delivery' ? deliveryFee : 0,
+    total: cartSubtotal() + (modality==='Delivery' ? deliveryFee : 0)
+  };
+  sales.push(sale);
+  save(LS_SALES, sales);
+  cart = []; deliveryFee = 0; deliverySector = '';
+  sectorSelect.value = ''; otroSectorInput.value=''; otroFeeInput.value='';
+  otroSectorInput.style.display='none'; otroFeeInput.style.display='none';
+  renderCart();
+  toast('✅ Venta registrada: ' + CLP(sale.total));
+});
+
+/* ================== COMPRAS ================== */
+const btnAddExp = document.getElementById('btnAddExp');
+btnAddExp.addEventListener('click', ()=>{
+  const desc = document.getElementById('expDesc').value.trim();
+  const cat = document.getElementById('expCat').value;
+  const amt = parseInt(document.getElementById('expAmount').value,10);
+  if(!desc){ toast('⚠ Escribe una descripción'); return; }
+  if(!amt || amt<=0){ toast('⚠ Ingresa un monto válido'); return; }
+  expenses.push({id:Date.now(), date:todayStr(), time:nowTime(), desc, cat, amount:amt});
+  save(LS_EXPS, expenses);
+  document.getElementById('expDesc').value='';
+  document.getElementById('expAmount').value='';
+  renderExpToday();
+  toast('💾 Gasto registrado: ' + CLP(amt));
+});
+
+function renderExpList(containerId, list, showDate){
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  if(!list.length){
+    el.innerHTML = '<div class="cart-empty">Sin compras registradas.</div>';
+    return;
+  }
+  list.slice().reverse().forEach(x=>{
+    const row = document.createElement('div');
+    row.className = 'exp-row';
+    row.innerHTML = `
+      <div class="ex-info">
+        <div class="ex-desc">${x.desc}</div>
+        <div class="ex-meta">${x.date}${showDate?'':' · '+x.time}</div>
+      </div>
+      <span class="ex-cat">${x.cat}</span>
+      <span class="ex-val">−${CLP(x.amount)}</span>
+      <button class="btn-x" title="Eliminar">🗑</button>`;
+    row.querySelector('.btn-x').addEventListener('click', ()=>{
+      if(!confirm('¿Eliminar este gasto?')) return;
+      expenses = expenses.filter(e=>e.id!==x.id);
+      save(LS_EXPS, expenses);
+      renderExpToday();
+      renderCierre();
+      toast('Gasto eliminado');
+    });
+    el.appendChild(row);
+  });
+}
+
+function renderExpToday(){
+  renderExpList('expListToday', expenses.filter(e=>e.date===todayStr()), false);
+}
+renderExpToday();
+
+/* ================== CIERRE ================== */
+const closeDateEl = document.getElementById('closeDate');
+closeDateEl.value = todayStr();
+closeDateEl.addEventListener('change', renderCierre);
+document.getElementById('btnToday').addEventListener('click', ()=>{
+  closeDateEl.value = todayStr();
+  renderCierre();
+});
+
+function dayData(date){
+  const daySales = sales.filter(s=>s.date===date);
+  const dayExps = expenses.filter(e=>e.date===date);
+  const totalVentas = daySales.reduce((s,x)=>s+x.total,0);
+  const efectivo = daySales.filter(s=>s.payment==='Efectivo').reduce((s,x)=>s+x.total,0);
+  const transferencia = daySales.filter(s=>s.payment==='Transferencia').reduce((s,x)=>s+x.total,0);
+  const totalDelivery = daySales.filter(s=>s.delivery).reduce((s,x)=>s+x.total,0);
+  const totalCompras = dayExps.reduce((s,x)=>s+x.amount,0);
+  return {daySales, dayExps, totalVentas, efectivo, transferencia, totalDelivery, totalCompras,
+          ganancia: totalVentas - totalCompras, nPedidos: daySales.length};
+}
+
+function renderCierre(){
+  const date = closeDateEl.value || todayStr();
+  const d = dayData(date);
+
+  /* KPIs */
+  const kpis = [
+    {label:'Total Ventas', val:CLP(d.totalVentas), cls:''},
+    {label:'Efectivo', val:CLP(d.efectivo), cls:''},
+    {label:'Transferencia', val:CLP(d.transferencia), cls:''},
+    {label:'Total Delivery', val:CLP(d.totalDelivery), cls:''},
+    {label:'Total Compras', val:CLP(d.totalCompras), cls:''},
+    {label:'Ganancia Neta', val:CLP(d.ganancia), cls: d.ganancia>=0 ? 'hl pos' : 'hl neg'},
+    {label:'N° Pedidos', val:d.nPedidos, cls:''},
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map(k=>
+    `<div class="kpi ${k.cls}"><span class="k-label">${k.label}</span><span class="k-val">${k.val}</span></div>`
+  ).join('');
+
+  /* unidades por producto */
+  const prodMap = {};
+  d.daySales.forEach(s=>s.items.forEach(it=>{
+    if(!prodMap[it.name]) prodMap[it.name] = {qty:0, sub:0};
+    prodMap[it.name].qty += it.qty;
+    prodMap[it.name].sub += it.qty*it.price;
+  }));
+  const rows = Object.entries(prodMap).sort((a,b)=>b[1].qty-a[1].qty);
+  document.getElementById('prodTable').innerHTML = rows.length
+    ? rows.map(([n,v])=>`<tr><td>${n}</td><td class="num">${v.qty}</td><td class="num">${CLP(v.sub)}</td></tr>`).join('')
+    : '<tr><td colspan="3" style="color:var(--muted);text-align:center">Sin ventas este día</td></tr>';
+
+  /* historial ventas */
+  document.getElementById('salesTable').innerHTML = d.daySales.length
+    ? d.daySales.slice().reverse().map(s=>{
+        const itemsTxt = s.items.map(i=>`${i.qty}× ${i.name}`).join(', ');
+        const del = s.delivery ? ` 🛵 ${s.delivery.sector}` : '';
+        return `<tr>
+          <td>${s.time}</td>
+          <td style="font-size:.74rem">${itemsTxt} <span style="color:var(--muted)">· ${s.modality}${del} · ${s.payment}</span></td>
+          <td class="num" style="color:var(--accent2);font-weight:600">${CLP(s.total)}</td>
+          <td><button class="btn-x" data-id="${s.id}" title="Anular venta">🗑</button></td>
+        </tr>`;
+      }).join('')
+    : '<tr><td colspan="4" style="color:var(--muted);text-align:center">Sin ventas este día</td></tr>';
+
+  document.querySelectorAll('#salesTable .btn-x').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      if(!confirm('¿Anular esta venta? Se descontará del total del día.')) return;
+      sales = sales.filter(s=>s.id!==parseInt(b.dataset.id,10));
+      save(LS_SALES, sales);
+      renderCierre();
+      toast('Venta anulada');
+    });
+  });
+
+  /* compras del día */
+  renderExpList('expListDay', d.dayExps, false);
+}
+
+/* ================== EXPORTAR CSV ================== */
+document.getElementById('btnExport').addEventListener('click', ()=>{
+  const date = closeDateEl.value || todayStr();
+  const d = dayData(date);
+  const sep = ';';
+  const lines = [];
+  lines.push('CIERRE DEL DIA - LA TENTACION AL PASO');
+  lines.push('Fecha'+sep+date);
+  lines.push('');
+  lines.push('RESUMEN');
+  lines.push('Total Ventas'+sep+d.totalVentas);
+  lines.push('Efectivo'+sep+d.efectivo);
+  lines.push('Transferencia'+sep+d.transferencia);
+  lines.push('Total Delivery'+sep+d.totalDelivery);
+  lines.push('Total Compras'+sep+d.totalCompras);
+  lines.push('Ganancia Neta'+sep+d.ganancia);
+  lines.push('N Pedido'+sep+d.nPedidos);
+  lines.push('');
+  lines.push('UNIDADES POR PRODUCTO');
+  lines.push('Producto'+sep+'Unidades'+sep+'Subtotal');
+  const prodMap = {};
+  d.daySales.forEach(s=>s.items.forEach(it=>{
+    if(!prodMap[it.name]) prodMap[it.name]={qty:0,sub:0};
+    prodMap[it.name].qty += it.qty;
+    prodMap[it.name].sub += it.qty*it.price;
+  }));
+  Object.entries(prodMap).forEach(([n,v])=>lines.push(n+sep+v.qty+sep+v.sub));
+  lines.push('');
+  lines.push('DETALLE DE VENTAS');
+  lines.push('Hora'+sep+'Items'+sep+'Modalidad'+sep+'Delivery'+sep+'Pago'+sep+'Total');
+  d.daySales.forEach(s=>{
+    const items = s.items.map(i=>i.qty+'x '+i.name).join(', ');
+    lines.push([s.time, items, s.modality, s.delivery?s.delivery.sector+' ('+CLP(s.delivery.fee)+')':'', s.payment, s.total].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(sep));
+  });
+  lines.push('');
+  lines.push('COMPRAS / GASTOS');
+  lines.push('Hora'+sep+'Descripcion'+sep+'Categoria'+sep+'Monto');
+  d.dayExps.forEach(e=>lines.push([e.time, e.desc, e.cat, e.amount].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(sep)));
+
+  const csv = '\uFEFF' + lines.join('\r\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'cierre_'+date+'.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('📄 CSV exportado');
+});
+</script>
+</body>
+</html>

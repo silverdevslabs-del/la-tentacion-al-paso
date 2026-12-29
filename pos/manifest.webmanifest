@@ -1,0 +1,25 @@
+{
+  "name": "La Tentación al Paso — POS",
+  "short_name": "Tentación POS",
+  "description": "Punto de venta, compras, inventario y cierre diario para La Tentación al Paso",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08080A",
+  "theme_color": "#FF7A00",
+  "icons": [
+    {
+      "src": "../assets/logo_circle.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../assets/logo.png",
+      "sizes": "520x520",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

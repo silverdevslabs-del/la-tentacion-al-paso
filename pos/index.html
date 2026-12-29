@@ -256,6 +256,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <section id="tab-caja" class="tab-page active">
   <div class="filters">
     <input type="text" id="searchBox" placeholder="🔍 Buscar producto...">
+    <button class="btn-add" id="btnNewPromo" style="height:41px">+ Nueva Promo</button>
   </div>
   <div class="cat-chips" id="catChips"></div>
 
@@ -416,9 +417,19 @@ const CATALOG = [
   {id:'beb-lata', name:'Bebida Lata CCU', price:1500, cat:'Bebidas & Café', img:null},
   {id:'beb-125', name:'Bebida 1¼ Litro', price:2000, cat:'Bebidas & Café', img:null},
   {id:'cafe-te', name:'Té o Café', price:1000, cat:'Bebidas & Café', img:null},
+  // Promos del Día
+  {id:'promo-2-comp-ital', name:'Promo 2 Completos Italianos', price:4500, cat:'Promos', img:'../assets/unified_completo_italiano.jpg'},
+  {id:'promo-2-chur-ital', name:'Promo 2 Churrascos Italianos', price:9990, cat:'Promos', img:'../assets/unified_churrasco_italiano.jpg'},
+  {id:'promo-2-ham-ital', name:'Promo 2 Hamburguesas Italianas', price:9990, cat:'Promos', img:'../assets/unified_hamburguesa_italiana.jpg'},
+  {id:'promo-2-chur-chac', name:'Promo 2 Churrascos Chacareros', price:10990, cat:'Promos', img:'../assets/unified_churrasco_chacarero.jpg'},
+  {id:'promo-2-ham-chac', name:'Promo 2 Hamburguesas Chacareras', price:10990, cat:'Promos', img:'../assets/unified_hamburguesa_chacarera.jpg'},
 ];
 
-const CATS = ['Todos','Hamburguesas','Churrascos','Completos & Hot Dogs','As','Papas & Salchi','Bebidas & Café'];
+/* Promos personalizadas creadas al vuelo (localStorage) */
+const LS_PROMOS = 'pos_custom_promos';
+const getCatalog = () => CATALOG.concat(customPromos);
+
+const CATS = ['Todos','Hamburguesas','Churrascos','Completos & Hot Dogs','As','Papas & Salchi','Bebidas & Café','Promos'];
 const EMOJI_BY_CAT = {
   'Bebidas & Café':'🥤'
 };
@@ -431,6 +442,7 @@ const save = (k,v) => localStorage.setItem(k, JSON.stringify(v));
 
 let sales = load(LS_SALES);
 let expenses = load(LS_EXPS);
+let customPromos = load(LS_PROMOS);
 
 /* ================== HELPERS ================== */
 const todayStr = () => {
@@ -474,7 +486,7 @@ let searchTerm = '';
 const chipsEl = document.getElementById('catChips');
 CATS.forEach(c=>{
   const b = document.createElement('button');
-  b.textContent = c;
+  b.textContent = c==='Promos' ? '🔥 Promos del Día' : c;
   if(c==='Todos') b.classList.add('active');
   b.addEventListener('click', ()=>{
     activeCat = c;
@@ -493,22 +505,45 @@ document.getElementById('searchBox').addEventListener('input', e=>{
 function renderCatalog(){
   const cat = document.getElementById('catalog');
   cat.innerHTML = '';
-  CATALOG.filter(p=>{
+  getCatalog().filter(p=>{
     const okCat = activeCat==='Todos' || p.cat===activeCat;
     const okSearch = !searchTerm || p.name.toLowerCase().includes(searchTerm);
     return okCat && okSearch;
   }).forEach(p=>{
     const el = document.createElement('div');
     el.className = 'prod';
+    if(p.custom){ el.style.borderColor = 'var(--accent)'; }
     el.innerHTML =
       (p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.outerHTML='<div class=\\'noimg\\'>🍔</div>'">`
-             : `<div class="noimg">${EMOJI_BY_CAT[p.cat]||'🍽️'}</div>`) +
+             : `<div class="noimg">${p.custom?'🔥':(EMOJI_BY_CAT[p.cat]||'🍽️')}</div>`) +
       `<div class="pinfo"><div class="pname">${p.name}</div><div class="price">${CLP(p.price)}</div></div>`;
     el.addEventListener('click', ()=>addToCart(p.id));
     cat.appendChild(el);
   });
 }
 renderCatalog();
+
+/* Promos personalizadas: crear al vuelo */
+const btnNewPromo = document.getElementById('btnNewPromo');
+btnNewPromo.addEventListener('click', ()=>{
+  const name = prompt('Nombre de la promo (ej: Promo pan bajo — 2 completos):');
+  if(name===null) return;
+  const nname = name.trim();
+  if(!nname){ toast('⚠ Escribe un nombre para la promo'); return; }
+  const priceStr = prompt('Precio de la promo en CLP (ej: 4500):');
+  if(priceStr===null) return;
+  const price = parseInt(priceStr.replace(/[^0-9]/g,''),10);
+  if(!price || price<=0){ toast('⚠ Precio inválido'); return; }
+  const promo = {id:'promo-custom-'+Date.now(), name:nname, price:price, cat:'Promos', img:null, custom:true};
+  customPromos.push(promo);
+  save(LS_PROMOS, customPromos);
+  activeCat = 'Promos';
+  document.querySelectorAll('#catChips button').forEach(b=>{
+    b.classList.toggle('active', b.textContent==='🔥 Promos del Día');
+  });
+  renderCatalog();
+  toast('🔥 Promo creada: ' + nname + ' — ' + CLP(price));
+});
 
 /* ================== CAJA: CARRITO ================== */
 let cart = [];           // {id, name, price, qty}
@@ -523,7 +558,7 @@ const feeLabelEl  = document.getElementById('deliveryFeeLabel');
 const btnSale = document.getElementById('btnSale');
 
 function addToCart(id){
-  const p = CATALOG.find(x=>x.id===id);
+  const p = getCatalog().find(x=>x.id===id);
   const line = cart.find(x=>x.id===id);
   if(line) line.qty++;
   else cart.push({id:p.id, name:p.name, price:p.price, qty:1});

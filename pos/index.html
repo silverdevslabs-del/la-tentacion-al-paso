@@ -306,6 +306,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
         <div class="seg" id="paySeg">
           <button class="active" data-pay="Efectivo">💵 Efectivo</button>
           <button data-pay="Transferencia">📲 Transferencia</button>
+          <button data-pay="Por definir">⏳ Por definir</button>
         </div>
       </div>
 
@@ -314,6 +315,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
         <span class="t-val" id="cartTotal">$0</span>
       </div>
       <button class="btn-main" id="btnSale" disabled>Registrar Venta</button>
+      <div id="pendingBox" style="margin-top:16px;display:none;border-top:1px solid rgba(255,122,0,.3);padding-top:12px;"></div>
     </aside>
   </div>
 </section>
@@ -599,11 +601,17 @@ function renderCart(){
         <div class="ci-info">
           <div class="ci-name">${l.name}</div>
           <div class="ci-sub">${CLP(l.price)} c/u · ${CLP(l.price*l.qty)}</div>
+          ${l.note ? `<div class="ci-sub" style="color:#FFB703;margin-top:2px;">📝 ${escHtml(l.note)}</div>` : ''}
         </div>
         <div class="qty-ctl">
+          <button data-a="note" title="Nota / personalización">📝</button>
           <button data-a="minus">−</button><span>${l.qty}</span><button data-a="plus">+</button>
         </div>
         <button class="ci-del" title="Eliminar">🗑</button>`;
+      row.querySelector('[data-a=note]').addEventListener('click', ()=>{
+        const n = prompt('Nota para ' + l.name + ' (ej: 1 sin tomate con mayo casera, 1 sin mayo):', l.note || '');
+        if(n !== null){ l.note = n.trim(); renderCart(); }
+      });
       row.querySelector('[data-a=minus]').addEventListener('click', ()=>changeQty(l.id,-1));
       row.querySelector('[data-a=plus]').addEventListener('click', ()=>changeQty(l.id,1));
       row.querySelector('.ci-del').addEventListener('click', ()=>removeLine(l.id));
@@ -869,6 +877,35 @@ document.getElementById('btnExport').addEventListener('click', ()=>{
   URL.revokeObjectURL(a.href);
   toast('📄 CSV exportado');
 });
+function renderPendingOrders(){
+  const box = document.getElementById('pendingBox');
+  if(!box) return;
+  const sales = load(KEY_SALES, []);
+  const pending = sales.filter(s => s.payment === 'Por definir');
+  if(!pending.length){ box.style.display='none'; box.innerHTML=''; return; }
+  box.style.display='block';
+  box.innerHTML = '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:1.1rem;color:#FFB703;letter-spacing:1px;margin-bottom:8px;">⏳ PEDIDOS POR COBRAR ('+pending.length+')</div>' +
+    pending.map(s => {
+      const desc = s.items.map(i => `${i.qty}x ${i.name}${i.note ? ' ('+i.note+')' : ''}`).join(', ');
+      return `<div style="background:#14131C;border:1px solid rgba(255,183,3,.35);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:.78rem;">
+        <div style="display:flex;justify-content:space-between;font-weight:700;color:#F5F3EF;">
+          <span>${s.time} · ${s.modality}</span><span style="color:#FFB703;">${CLP(s.total)}</span>
+        </div>
+        <div style="color:#CFC8BE;margin:4px 0 6px;">${escHtml(desc)}</div>
+        <div style="display:flex;gap:6px;">
+          <button onclick="settlePending('${s.id}','Efectivo')" style="flex:1;padding:5px;border-radius:7px;border:1px solid #FF7A00;background:rgba(255,122,0,.15);color:#FFB703;font-weight:700;cursor:pointer;">💵 Efectivo</button>
+          <button onclick="settlePending('${s.id}','Transferencia')" style="flex:1;padding:5px;border-radius:7px;border:1px solid #FF7A00;background:rgba(255,122,0,.15);color:#FFB703;font-weight:700;cursor:pointer;">📲 Transf.</button>
+        </div>
+      </div>`;
+    }).join('');
+}
+window.settlePending = function(id, method){
+  const sales = load(KEY_SALES, []);
+  const s = sales.find(x => x.id === id);
+  if(s){ s.payment = method; save(KEY_SALES, sales); renderPendingOrders(); toast('✅ Cobrado en ' + method); }
+};
+renderPendingOrders();
+document.getElementById('btnSale').addEventListener('click', ()=>setTimeout(renderPendingOrders, 50));
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});

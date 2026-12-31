@@ -762,10 +762,10 @@ document.getElementById('btnToday').addEventListener('click', ()=>{
 function dayData(date){
   const daySales = sales.filter(s=>s.date===date);
   const dayExps = expenses.filter(e=>e.date===date);
-  const totalVentas = daySales.reduce((s,x)=>s+x.total,0);
+  const totalDelivery = daySales.reduce((s,x)=>s+(x.delivery?x.delivery.fee:0),0);
+  const totalVentas = daySales.reduce((s,x)=>s+(x.subtotal!==undefined?x.subtotal:(x.total-(x.delivery?x.delivery.fee:0))),0);
   const efectivo = daySales.filter(s=>s.payment==='Efectivo').reduce((s,x)=>s+x.total,0);
   const transferencia = daySales.filter(s=>s.payment==='Transferencia').reduce((s,x)=>s+x.total,0);
-  const totalDelivery = daySales.filter(s=>s.delivery).reduce((s,x)=>s+x.total,0);
   const totalCompras = dayExps.reduce((s,x)=>s+x.amount,0);
   return {daySales, dayExps, totalVentas, efectivo, transferencia, totalDelivery, totalCompras,
           ganancia: totalVentas - totalCompras, nPedidos: daySales.length};
@@ -777,12 +777,12 @@ function renderCierre(){
 
   /* KPIs */
   const kpis = [
-    {label:'Total Ventas', val:CLP(d.totalVentas), cls:''},
-    {label:'Efectivo', val:CLP(d.efectivo), cls:''},
-    {label:'Transferencia', val:CLP(d.transferencia), cls:''},
-    {label:'Total Delivery', val:CLP(d.totalDelivery), cls:''},
+    {label:'Ventas Carro (sin envío)', val:CLP(d.totalVentas), cls:''},
+    {label:'Efectivo (c/envío)', val:CLP(d.efectivo), cls:''},
+    {label:'Transferencia (c/envío)', val:CLP(d.transferencia), cls:''},
+    {label:'Delivery (Vehículo)', val:CLP(d.totalDelivery), cls:''},
     {label:'Total Compras', val:CLP(d.totalCompras), cls:''},
-    {label:'Ganancia Neta', val:CLP(d.ganancia), cls: d.ganancia>=0 ? 'hl pos' : 'hl neg'},
+    {label:'Ganancia Neta Carro', val:CLP(d.ganancia), cls: d.ganancia>=0 ? 'hl pos' : 'hl neg'},
     {label:'N° Pedidos', val:d.nPedidos, cls:''},
   ];
   document.getElementById('kpis').innerHTML = kpis.map(k=>
@@ -804,11 +804,17 @@ function renderCierre(){
   /* historial ventas */
   document.getElementById('salesTable').innerHTML = d.daySales.length
     ? d.daySales.slice().reverse().map(s=>{
-        const itemsTxt = s.items.map(i=>`${i.qty}× ${i.name}`).join(', ');
-        const del = s.delivery ? ` 🛵 ${s.delivery.sector}` : '';
+        const itemsTxt = s.items.map(i=>`${i.qty}× ${i.name}${i.note ? ' ('+escHtml(i.note)+')' : ''}`).join(', ');
+        const del = s.delivery ? ` 🛵 ${s.delivery.sector} (${CLP(s.delivery.fee)})` : '';
+        const payActions = s.payment === 'Por definir'
+          ? `<div style="margin-top:4px;display:flex;gap:5px;">
+               <button onclick="settlePending('${s.id}','Efectivo')" style="padding:3px 8px;border-radius:6px;border:1px solid #FF7A00;background:rgba(255,122,0,.18);color:#FFB703;font-size:.7rem;font-weight:700;cursor:pointer;">💵 Cobrar Efectivo</button>
+               <button onclick="settlePending('${s.id}','Transferencia')" style="padding:3px 8px;border-radius:6px;border:1px solid #FF7A00;background:rgba(255,122,0,.18);color:#FFB703;font-size:.7rem;font-weight:700;cursor:pointer;">📲 Cobrar Transf.</button>
+             </div>`
+          : '';
         return `<tr>
           <td>${s.time}</td>
-          <td style="font-size:.74rem">${itemsTxt} <span style="color:var(--muted)">· ${s.modality}${del} · ${s.payment}</span></td>
+          <td style="font-size:.74rem">${itemsTxt} <span style="color:var(--muted)">· ${s.modality}${del} · <strong>${s.payment}</strong></span>${payActions}</td>
           <td class="num" style="color:var(--accent2);font-weight:600">${CLP(s.total)}</td>
           <td><button class="btn-x" data-id="${s.id}" title="Anular venta">🗑</button></td>
         </tr>`;
@@ -900,9 +906,14 @@ function renderPendingOrders(){
     }).join('');
 }
 window.settlePending = function(id, method){
-  const sales = load(KEY_SALES, []);
   const s = sales.find(x => x.id === id);
-  if(s){ s.payment = method; save(KEY_SALES, sales); renderPendingOrders(); toast('✅ Cobrado en ' + method); }
+  if(s){
+    s.payment = method;
+    save(KEY_SALES, sales);
+    renderPendingOrders();
+    renderCierre();
+    toast('✅ Cobrado en ' + method);
+  }
 };
 renderPendingOrders();
 document.getElementById('btnSale').addEventListener('click', ()=>setTimeout(renderPendingOrders, 50));

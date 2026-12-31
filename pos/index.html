@@ -682,7 +682,7 @@ btnSale.addEventListener('click', ()=>{
     id: Date.now(),
     date: todayStr(),
     time: nowTime(),
-    items: cart.map(l=>({id:l.id, name:l.name, price:l.price, qty:l.qty})),
+    items: cart.map(l=>({id:l.id, name:l.name, price:l.price, qty:l.qty, note:l.note||''})),
     modality,
     delivery: modality==='Delivery' ? {sector:deliverySector, fee:deliveryFee} : null,
     payment: payMethod,
